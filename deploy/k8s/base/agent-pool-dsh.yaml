@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent-pool-dsh
+  namespace: dsh-runtime
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agent-pool-dsh
+  template:
+    metadata:
+      labels:
+        app: agent-pool-dsh
+    spec:
+      containers:
+        - name: dsh-base
+          image: dsh-runtime/dsh-base:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: RUNTIME_KIND
+              value: dsh
+            - name: DEPLOY_API_URL
+              value: "http://deploy-api.dsh-runtime.svc.cluster.local:8002"
+            - name: REDIS_URL
+              value: "redis://redis.dsh-runtime.svc.cluster.local:6379"

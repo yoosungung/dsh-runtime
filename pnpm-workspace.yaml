@@ -1,0 +1,9 @@
+packages:
+  - 'packages/*'
+  - 'services/*'
+  - 'runtimes/*'
+  - 'backend'
+  - 'frontend'
+  - 'vendor/*'
+allowBuilds:
+  esbuild: true

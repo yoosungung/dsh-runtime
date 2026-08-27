@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: dsh-runtime
+resources:
+  - ../../base/namespace.yaml
+  - ../../base/postgres.yaml
+  - ../../base/redis.yaml
+  - ../../base/auth.yaml
+  - ../../base/deploy-api.yaml
+  - ../../base/ext-authz.yaml
+  - ../../base/backend.yaml
+  - ../../base/agent-pool-dsh.yaml
+  - ../../base/services.yaml
+  - ingress.yaml

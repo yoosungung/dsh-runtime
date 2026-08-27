@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deploy-api
+  namespace: dsh-runtime
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: deploy-api
+  template:
+    metadata:
+      labels:
+        app: deploy-api
+    spec:
+      containers:
+        - name: deploy-api
+          image: dsh-runtime/deploy-api:latest
+          ports:
+            - containerPort: 8002
+          env:
+            - name: PORT
+              value: "8002"

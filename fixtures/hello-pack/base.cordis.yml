@@ -1,0 +1,4 @@
+- id: hello
+  name: ./plugins/hello.js
+  config:
+    greeting: Hello

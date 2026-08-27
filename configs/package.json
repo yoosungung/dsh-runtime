@@ -1,0 +1,9 @@
+{
+  "name": "@dsh/configs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "cordis:local": "node --import tsx/esm ../vendor/cordis/bin.js"
+  }
+}

@@ -1,0 +1,60 @@
+static_resources:
+  listeners:
+    - name: listener_0
+      address:
+        socket_address:
+          address: 0.0.0.0
+          port_value: 9901
+      filter_chains:
+        - filters:
+            - name: envoy.filters.network.http_connection_manager
+              typed_config:
+                "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+                stat_prefix: ingress_http
+                route_config:
+                  name: local_route
+                  virtual_hosts:
+                    - name: local
+                      domains: ["*"]
+                      routes:
+                        - match:
+                            prefix: "/v1/agents"
+                          route:
+                            cluster: dsh_pool
+                http_filters:
+                  - name: envoy.filters.http.ext_authz
+                    typed_config:
+                      "@type": type.googleapis.com/envoy.extensions.filters.http.ext_authz.v3.ExtAuthz
+                      http_service:
+                        server_uri:
+                          uri: http://ext-authz.dsh-runtime.svc.cluster.local:8003
+                          cluster: ext_authz
+                        path_prefix: /check
+                  - name: envoy.filters.http.router
+                    typed_config:
+                      "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+  clusters:
+    - name: dsh_pool
+      connect_timeout: 5s
+      type: STRICT_DNS
+      load_assignment:
+        cluster_name: dsh_pool
+        endpoints:
+          - lb_endpoints:
+              - endpoint:
+                  address:
+                    socket_address:
+                      address: agent-pool-dsh.dsh-runtime.svc.cluster.local
+                      port_value: 8080
+    - name: ext_authz
+      connect_timeout: 1s
+      type: STRICT_DNS
+      load_assignment:
+        cluster_name: ext_authz
+        endpoints:
+          - lb_endpoints:
+              - endpoint:
+                  address:
+                    socket_address:
+                      address: ext-authz.dsh-runtime.svc.cluster.local
+                      port_value: 8003

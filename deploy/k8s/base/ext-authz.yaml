@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ext-authz
+  namespace: dsh-runtime
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ext-authz
+  template:
+    metadata:
+      labels:
+        app: ext-authz
+    spec:
+      containers:
+        - name: ext-authz
+          image: dsh-runtime/ext-authz:latest
+          ports:
+            - containerPort: 8003
+          env:
+            - name: DEPLOY_API_URL
+              value: "http://deploy-api.dsh-runtime.svc.cluster.local:8002"
+            - name: POOL_ADDR
+              value: "agent-pool-dsh.dsh-runtime.svc.cluster.local:8080"

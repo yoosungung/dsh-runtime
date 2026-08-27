@@ -1,0 +1,6 @@
+node_modules/
+dist/
+packs/
+*.pack/
+.DS_Store
+.env

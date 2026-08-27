@@ -1,0 +1,4 @@
+- id: hello
+  name: ../plugins/hello/src/index.ts
+  config:
+    greeting: !!js process.env.HELLO_GREETING ?? 'Hello'
